@@ -15,3 +15,7 @@ spring:
   messages:
     basename: i18n/messages
     default: ar
+  security:
+    user:
+      name: abdo
+      password: abdo123

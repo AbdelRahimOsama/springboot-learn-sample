@@ -1,7 +1,6 @@
 package com.example.testapis.Config;
 
 import com.example.testapis.controller.vm.ExceotionResponseVm;
-import com.example.testapis.dto.Exception.BundleMessage;
 import com.example.testapis.dto.Exception.IdMustNull;
 import com.example.testapis.service.bundel.BundleTranslatorService;
 import org.springframework.http.HttpStatus;
@@ -29,4 +28,5 @@ public class ExceptionHandlerConfig {
                 BundleTranslatorService.getBundleMessage(fieldError.getDefaultMessage())).collect(Collectors.toList());
         return ResponseEntity.badRequest().body(new ExceotionResponseVm(errors, HttpStatus.BAD_REQUEST));
     }
+
 }
