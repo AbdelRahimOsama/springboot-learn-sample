@@ -17,6 +17,11 @@ public class AccountController {
     @Autowired
     private AccountService accountService;
 
+    @GetMapping("/health")
+    public String health() {
+        return "OK";
+    }
+
     @GetMapping("/Account/AllAccounts")
     public ResponseEntity<List<AccountDto>> getAccounts() {
         return ResponseEntity.ok(accountService.getAccounts());

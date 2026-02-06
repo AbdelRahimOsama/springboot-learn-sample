@@ -29,5 +29,4 @@ public class ExceptionHandlerConfig {
                 BundleTranslatorService.getBundleMessage(fieldError.getDefaultMessage())).collect(Collectors.toList());
         return ResponseEntity.badRequest().body(new ExceotionResponseVm(errors, HttpStatus.BAD_REQUEST));
     }
-
 }
