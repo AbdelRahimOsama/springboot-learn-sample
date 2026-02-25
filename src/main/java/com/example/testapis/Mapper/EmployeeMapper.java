@@ -15,6 +15,7 @@ public interface EmployeeMapper {
     @Mapping(source = "roles",target ="roleDtos")
     EmployeeDto toEmployeeDto(Employee employee);
 
+    @Mapping(source = "roleDtos",target ="roles")
     Employee toEmployee(EmployeeDto employeeDto);
 
 }

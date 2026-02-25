@@ -19,3 +19,6 @@ spring:
     user:
       name: abdo
       password: abdo123
+token:
+  secret : AbdelRahimSuperSecureJwtSecretKeyForSpringBoot2026!!
+  time : 24h

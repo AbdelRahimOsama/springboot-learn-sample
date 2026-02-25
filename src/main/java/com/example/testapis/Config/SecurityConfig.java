@@ -1,5 +1,6 @@
 package com.example.testapis.Config;
 
+import com.example.testapis.Config.Filter.AuthFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,13 +9,8 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
-import org.springframework.security.provisioning.JdbcUserDetailsManager;
-import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 
 @Configuration
@@ -36,12 +32,26 @@ public class SecurityConfig {
 //            return userDetailsManager;
 //    }
 
+    public static final String[] PUBLIC_APIS={
+            "/auth/**",
+            "/v3/**",
+            "/swagger-ui/**",
+    };
+
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws  Exception {
-        http.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-        http.authorizeHttpRequests(api -> api.anyRequest().authenticated());
-        http.httpBasic(Customizer.withDefaults());
+    public SecurityFilterChain filterChain(HttpSecurity http, AuthFilter authFilter) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable);
+        http.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+
+        http.authorizeHttpRequests(api -> api
+                .requestMatchers(PUBLIC_APIS).permitAll()
+                .anyRequest().authenticated());
+
+        // خلي الـ AuthFilter يشتغل قبل الـ UsernamePasswordAuthenticationFilter
+        http.addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class);
+
+        http.httpBasic(Customizer.withDefaults());
+
         return http.build();
     }
 

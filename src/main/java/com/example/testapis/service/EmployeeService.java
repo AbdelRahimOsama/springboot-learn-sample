@@ -6,5 +6,6 @@ import jakarta.transaction.SystemException;
 
 public interface EmployeeService {
 
-    EmployeeDto GetEmployeeByUserName(String userName) throws SystemException;
+    EmployeeDto getEmployeeByUserName(String userName) throws SystemException;
+    EmployeeDto addEmployee(EmployeeDto employeeDto) throws SystemException;
 }

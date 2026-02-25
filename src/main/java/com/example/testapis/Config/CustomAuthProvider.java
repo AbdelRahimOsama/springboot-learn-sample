@@ -18,39 +18,39 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-@Component
-public class CustomAuthProvider implements AuthenticationProvider {
-
-    @Autowired
-    private EmployeeService employeeService;
-    @Override
-    public @Nullable Authentication authenticate(@NonNull Authentication authentication) throws AuthenticationException {
-
-        try {
-            String username = authentication.getPrincipal().toString();
-
-            String password = authentication.getCredentials().toString();
-
-            EmployeeDto employeeDto = employeeService.GetEmployeeByUserName(username);
-            if(Objects.isNull(employeeDto)) {
-                throw new SecurityException("account not exist with user-name "+username);
-            }
-
-            if(!password.equals(employeeDto.getPassword())) {
-                throw new SecurityException("Invalid password");
-            }
-            List<GrantedAuthority> roles = employeeDto.getRoleDtos().stream().map(roleDto ->
-                    new SimpleGrantedAuthority("ROLE_"+roleDto.getRoleName())).collect(Collectors.toList());
-
-            return  new UsernamePasswordAuthenticationToken(employeeDto,password,roles);
-        } catch (SystemException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @Override
-    public boolean supports(@NonNull Class<?> authentication) {
-        return authentication.equals(UsernamePasswordAuthenticationToken.class);
-    }
+//@Component
+public class CustomAuthProvider //implements AuthenticationProvider {
+{
+//    @Autowired
+//    private EmployeeService employeeService;
+//    @Override
+//    public @Nullable Authentication authenticate(@NonNull Authentication authentication) throws AuthenticationException {
+//
+//        try {
+//            String username = authentication.getPrincipal().toString();
+//
+//            String password = authentication.getCredentials().toString();
+//
+//            EmployeeDto employeeDto = employeeService.getEmployeeByUserName(username);
+//            if(Objects.isNull(employeeDto)) {
+//                throw new SecurityException("account not exist with user-name "+username);
+//            }
+//
+//            if(!password.equals(employeeDto.getPassword())) {
+//                throw new SecurityException("Invalid password");
+//            }
+//            List<GrantedAuthority> roles = employeeDto.getRoleDtos().stream().map(roleDto ->
+//                    new SimpleGrantedAuthority("ROLE_"+roleDto.getRoleName())).collect(Collectors.toList());
+//
+//            return  new UsernamePasswordAuthenticationToken(employeeDto,password,roles);
+//        } catch (SystemException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
+//
+//    @Override
+//    public boolean supports(@NonNull Class<?> authentication) {
+//        return authentication.equals(UsernamePasswordAuthenticationToken.class);
+//    }
 
 }

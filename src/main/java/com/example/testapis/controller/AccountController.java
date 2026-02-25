@@ -1,7 +1,9 @@
 package com.example.testapis.controller;
+import com.example.testapis.Enums.RoleEnum;
 import com.example.testapis.dto.AccountDto;
 import com.example.testapis.dto.Exception.IdMustNull;
 import com.example.testapis.service.AccountService;
+import com.example.testapis.service.AuthService;
 import jakarta.transaction.SystemException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,11 +20,17 @@ public class AccountController {
     @Autowired
     private AccountService accountService;
 
+    @Autowired
+    private AuthService authService;
+
     @GetMapping("/health")
     public String health() {
         return "OK";
     }
 
+
+    String admin = RoleEnum.ADMIN.toString();
+    //@PreAuthorize("hasRole('"+ Role.ADMIN +"')")
     @GetMapping("/Account/AllAccounts")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<AccountDto>> getAccounts() {

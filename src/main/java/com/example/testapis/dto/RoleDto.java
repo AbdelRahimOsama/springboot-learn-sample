@@ -12,5 +12,5 @@ public class RoleDto {
 
     private String roleName;
 
-    private Employee employeeDto;
+    private EmployeeDto employeeDto;
 }
